@@ -1,22 +1,334 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yayasan Doa Anak Yatim - Sedekah #OrangBaik</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        :root {
-            --magenta-primary: #8E1B73;
-            --orange-action: #ff8500;
-            --text-dark: #2c3e50;
-        }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #fff; }
-       .bg-magenta { background-color: var(--magenta-primary); color: white; }
-       .text-magenta { color: var(--magenta-primary); }
-       .btn-sedekah { background-color: var(--orange-action); color: white; font-weight: bold; border-radius: 10px; border: none; padding: 15px; }
-       .form-control { border: 2px solid var(--magenta-primary); border-radius: 8px; }
-       .legalitas-box { font-size: 0.9rem; line-height: 1.6; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yayasan Al Bayiti - Donasi</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#8d0f7d;
+      color:white;
+    }
+
+    .container{
+      max-width:500px;
+      margin:auto;
+      padding:20px;
+    }
+
+    .header{
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    .header img{
+      width:100%;
+      border-radius:15px;
+      margin-bottom:15px;
+    }
+
+    .title{
+      font-size:32px;
+      font-weight:bold;
+      margin-bottom:10px;
+    }
+
+    .subtitle{
+      font-size:16px;
+      line-height:1.6;
+    }
+
+    .menu-box{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+      margin-top:30px;
+    }
+
+    .menu{
+      background:white;
+      color:#8d0f7d;
+      padding:18px;
+      border-radius:15px;
+      text-align:center;
+      font-size:22px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      border:3px solid transparent;
+    }
+
+    .menu:hover{
+      background:#ffe600;
+      transform:scale(1.03);
+    }
+
+    .form-section{
+      display:none;
+      margin-top:30px;
+      background:rgba(255,255,255,0.08);
+      padding:20px;
+      border-radius:20px;
+    }
+
+    .form-section h2{
+      text-align:center;
+      margin-bottom:20px;
+      color:#ffe600;
+    }
+
+    label{
+      display:block;
+      margin-top:15px;
+      margin-bottom:8px;
+      font-weight:bold;
+    }
+
+    input, select, textarea{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      font-size:16px;
+    }
+
+    textarea{
+      height:120px;
+      resize:none;
+    }
+
+    .btn{
+      width:100%;
+      margin-top:25px;
+      background:#25D366;
+      color:white;
+      padding:16px;
+      border:none;
+      border-radius:15px;
+      font-size:20px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#1ebc59;
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:40px;
+      font-size:15px;
+      opacity:0.9;
+      line-height:1.7;
+    }
+
+    .quote{
+      margin-top:20px;
+      text-align:center;
+      font-style:italic;
+      line-height:1.8;
+      font-size:18px;
+    }
+
+    .highlight{
+      color:#ffe600;
+      font-weight:bold;
+    }
+  </style>
 </head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjEkOJ_l_YqrnQKH8LEy_ac2ayMzbSVasNgpRGv__xMvgtLQ5f2UgxgoaEXl5RU_W8HTXBGGjiztfeQ8_EPfpV7xCJDUfUlTgTcMUnwyHHfJmVf8OqNvfBN2FkX4jd43Ggkbe2qKSzSoumrztvAplAyT748WSKDbIB3k_2wBD4e5hYTKMKNH47zyACn_u0/s320/1778248124000.png">
+
+    <div class="title">Yayasan Al Bayiti</div>
+
+    <div class="subtitle">
+      Mari bersama membantu <b>anak yatim</b> dan program
+      <b>Infaq Al-Qur'an</b> untuk meraih keberkahan dunia akhirat.
+    </div>
+
+    <div class="quote">
+      “Salah satu amal kebaikan yang pahalanya terus terbawa
+      sampai ke alam kubur adalah sedekah.”
+      <br><br>
+      <span class="highlight">(HR. Bukhari)</span>
+    </div>
+  </div>
+
+  <div class="menu-box">
+    <div class="menu" onclick="showForm('quran')">
+      Infaq Al-Qur'an
+    </div>
+
+    <div class="menu" onclick="showForm('yatim')">
+      Infaq Anak Yatim
+    </div>
+  </div>
+
+  <!-- FORM QURAN -->
+  <div class="form-section" id="formQuran">
+
+    <h2>Form Infaq Al-Qur'an</h2>
+
+    <label>Pilih Infaq</label>
+    <select id="quranNominal">
+      <option>Infaq 1 Al Qur'an Rp.50.000</option>
+      <option>Infaq 3 Al Qur'an Rp.150.000</option>
+      <option>Infaq 6 Al Qur'an Rp.300.000</option>
+      <option>Infaq 12 Al Qur'an Rp.600.000</option>
+      <option>Infaq 30 Al Qur'an Rp.1.500.000</option>
+    </select>
+
+    <label>Nama</label>
+    <input type="text" id="quranNama" placeholder="Masukkan nama">
+
+    <label>Alamat</label>
+    <input type="text" id="quranAlamat" placeholder="Masukkan alamat">
+
+    <label>Pembayaran</label>
+    <select id="quranBank">
+      <option>BRI</option>
+      <option>BNI</option>
+      <option>BCA</option>
+      <option>BSI</option>
+    </select>
+
+    <label>Doa Kamu</label>
+    <textarea id="quranDoa" placeholder="Tulis doa terbaik anda..."></textarea>
+
+    <button class="btn" onclick="kirimQuran()">
+      KIRIM INFAQ
+    </button>
+  </div>
+
+  <!-- FORM YATIM -->
+  <div class="form-section" id="formYatim">
+
+    <h2>Form Infaq Anak Yatim</h2>
+
+    <label>Pilih Infaq</label>
+    <select id="yatimNominal">
+      <option>Infaq Anak Yatim Makan & Pendidikan Rp.200.000</option>
+      <option>Infaq Anak Yatim Makan & Pendidikan Rp.500.000</option>
+      <option>Infaq Anak Yatim Makan & Pendidikan Rp.700.000</option>
+      <option>Infaq Anak Yatim Makan & Pendidikan Rp.1.000.000</option>
+      <option>Infaq Anak Yatim Makan & Pendidikan Rp.5.000.000</option>
+    </select>
+
+    <label>Nama</label>
+    <input type="text" id="yatimNama" placeholder="Masukkan nama">
+
+    <label>Alamat</label>
+    <input type="text" id="yatimAlamat" placeholder="Masukkan alamat">
+
+    <label>Pembayaran</label>
+    <select id="yatimBank">
+      <option>BRI</option>
+      <option>BNI</option>
+      <option>BCA</option>
+      <option>BSI</option>
+    </select>
+
+    <label>Doa Kamu</label>
+    <textarea id="yatimDoa" placeholder="Tulis doa terbaik anda..."></textarea>
+
+    <button class="btn" onclick="kirimYatim()">
+      KIRIM INFAQ
+    </button>
+  </div>
+
+  <div class="footer">
+    WhatsApp Admin:<br>
+    <b>081262433533</b>
+  </div>
+
+</div>
+
+<script>
+
+function showForm(type){
+
+  document.getElementById('formQuran').style.display = 'none';
+  document.getElementById('formYatim').style.display = 'none';
+
+  if(type === 'quran'){
+    document.getElementById('formQuran').style.display = 'block';
+  }
+
+  if(type === 'yatim'){
+    document.getElementById('formYatim').style.display = 'block';
+  }
+}
+
+function kirimQuran(){
+
+  let nominal = document.getElementById('quranNominal').value;
+  let nama = document.getElementById('quranNama').value;
+  let alamat = document.getElementById('quranAlamat').value;
+  let bank = document.getElementById('quranBank').value;
+  let doa = document.getElementById('quranDoa').value;
+
+  let pesan =
+`Assalamualaikum Yayasan Al Bayiti
+
+Saya ingin Infaq Al-Qur'an
+
+Pilihan: ${nominal}
+
+Nama: ${nama}
+Alamat: ${alamat}
+Pembayaran: ${bank}
+
+Doa:
+${doa}`;
+
+  window.open(
+    `https://wa.me/6281262433533?text=${encodeURIComponent(pesan)}`,
+    '_blank'
+  );
+}
+
+function kirimYatim(){
+
+  let nominal = document.getElementById('yatimNominal').value;
+  let nama = document.getElementById('yatimNama').value;
+  let alamat = document.getElementById('yatimAlamat').value;
+  let bank = document.getElementById('yatimBank').value;
+  let doa = document.getElementById('yatimDoa').value;
+
+  let pesan =
+`Assalamualaikum Yayasan Al Bayiti
+
+Saya ingin Infaq Anak Yatim
+
+Pilihan: ${nominal}
+
+Nama: ${nama}
+Alamat: ${alamat}
+Pembayaran: ${bank}
+
+Doa:
+${doa}`;
+
+  window.open(
+    `https://wa.me/6281262433533?text=${encodeURIComponent(pesan)}`,
+    '_blank'
+  );
+}
+
+</script>
+
+</body>
+    </html>
